@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Account Packages - Modern Registration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .service-card:hover::before {
+            left: 100%;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .service-card.selected {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(59, 130, 246, 0.3);
+            border: 2px solid #3b82f6;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+        }
+        
+        .duration-option {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .duration-option:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .duration-option.selected {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(59, 130, 246, 0.4);
+        }
+        
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .progress-bar {
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .step-indicator {
+            transition: all 0.3s ease;
+        }
+        
+        .step-indicator.active {
+            background: #3b82f6;
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        .step-indicator.completed {
+            background: #10b981;
+            color: white;
+        }
+        
+        .form-input {
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.2);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(59, 130, 246, 0.4);
+        }
+        
+        .notification {
+            animation: slideInRight 0.5s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fbbf24;
+            border-radius: 50%;
+            animation: sparkle 1.5s infinite;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <!-- Progress Bar -->
+    <div class="fixed top-0 left-0 w-full h-1 bg-white bg-opacity-20 z-50">
+        <div id="progressBar" class="progress-bar h-full bg-gradient-to-r from-yellow-400 to-orange-500"></div>
+    </div>
+
+    <!-- Floating Particles -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="sparkle" style="top: 20%; left: 10%; animation-delay: 0s;"></div>
+        <div class="sparkle" style="top: 60%; left: 80%; animation-delay: 0.5s;"></div>
+        <div class="sparkle" style="top: 30%; left: 70%; animation-delay: 1s;"></div>
+        <div class="sparkle" style="top: 80%; left: 20%; animation-delay: 1.5s;"></div>
+    </div>
+
+    <div class="container mx-auto px-4 py-8 max-w-6xl relative z-10">
+        <!-- Header -->
+        <div class="text-center mb-12 slide-in">
+            <div class="floating-animation inline-block mb-6">
+                <div class="w-20 h-20 bg-white bg-opacity-20 rounded-full flex items-center justify-center text-4xl text-white backdrop-blur-sm">
+                    <i class="fas fa-crown"></i>
+                </div>
+            </div>
+            <h1 class="text-5xl font-bold text-white mb-4 drop-shadow-lg">Premium Account Packages</h1>
+            <p class="text-xl text-white text-opacity-90 max-w-2xl mx-auto">Dapatkan akses premium ke platform favorit Anda dengan harga terjangkau dan layanan terpercaya</p>
+        </div>
+
+        <!-- Step Indicator -->
+        <div class="flex justify-center mb-8 slide-in" style="animation-delay: 0.2s;">
+            <div class="flex items-center space-x-4">
+                <div class="step-indicator active w-10 h-10 rounded-full bg-white bg-opacity-20 flex items-center justify-center text-white font-semibold">1</div>
+                <div class="w-16 h-1 bg-white bg-opacity-20 rounded"></div>
+                <div class="step-indicator w-10 h-10 rounded-full bg-white bg-opacity-20 flex items-center justify-center text-white font-semibold">2</div>
+                <div class="w-16 h-1 bg-white bg-opacity-20 rounded"></div>
+                <div class="step-indicator w-10 h-10 rounded-full bg-white bg-opacity-20 flex items-center justify-center text-white font-semibold">3</div>
+            </div>
+        </div>
+
+        <!-- Main Form Container -->
+        <div class="glass-effect rounded-3xl p-8 slide-in" style="animation-delay: 0.4s;">
+            <form id="registrationForm" class="space-y-8">
+                <!-- Step 1: Personal Information -->
+                <div id="step1" class="step-content">
+                    <div class="text-center mb-8">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-2">Informasi Pribadi</h2>
+                        <p class="text-gray-600">Lengkapi data diri Anda untuk memulai</p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-gray-700">
+                                <i class="fas fa-user mr-2 text-blue-500"></i>Nama Lengkap *
+                            </label>
+                            <input type="text" id="fullName" required class="form-input w-full px-4 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-500 focus:ring-opacity-20 focus:border-blue-500 transition-all">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-gray-700">
+                                <i class="fas fa-envelope mr-2 text-blue-500"></i>Email *
+                            </label>
+                            <input type="email" id="email" required class="form-input w-full px-4 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-500 focus:ring-opacity-20 focus:border-blue-500 transition-all">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-gray-700">
+                                <i class="fab fa-whatsapp mr-2 text-green-500"></i>No. WhatsApp *
+                            </label>
+                            <input type="tel" id="whatsapp" required class="form-input w-full px-4 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-500 focus:ring-opacity-20 focus:border-blue-500 transition-all">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-gray-700">
+                                <i class="fas fa-map-marker-alt mr-2 text-red-500"></i>Kota
+                            </label>
+                            <input type="text" id="city" class="form-input w-full px-4 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-500 focus:ring-opacity-20 focus:border-blue-500 transition-all">
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-8">
+                        <button type="button" onclick="nextStep()" class="btn-primary text-white font-semibold py-4 px-8 rounded-xl text-lg">
+                            Lanjutkan <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Service Selection -->
+                <div id="step2" class="step-content hidden">
+                    <div class="text-center mb-8">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-2">Pilih Layanan Premium</h2>
+                        <p class="text-gray-600">Pilih platform yang ingin Anda gunakan</p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Netflix -->
+                        <div class="service-card bg-white rounded-2xl p-6 cursor-pointer shadow-lg" onclick="selectService('netflix', 'Netflix Premium', 65000, '#e50914')">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-red-600 rounded-2xl flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Netflix</h3>
+                                <p class="text-gray-600 mb-4">Premium 4K Ultra HD</p>
+                                <div class="text-3xl font-bold text-red-600 mb-2">Rp 65.000</div>
+                                <p class="text-sm text-gray-500">/bulan</p>
+                            </div>
+                        </div>
+
+                        <!-- Spotify -->
+                        <div class="service-card bg-white rounded-2xl p-6 cursor-pointer shadow-lg" onclick="selectService('spotify', 'Spotify Premium', 25000, '#1db954')">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-green-500 rounded-2xl flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4">
+                                    <i class="fas fa-music"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Spotify</h3>
+                                <p class="text-gray-600 mb-4">Premium Individual</p>
+                                <div class="text-3xl font-bold text-green-500 mb-2">Rp 25.000</div>
+                                <p class="text-sm text-gray-500">/bulan</p>
+                            </div>
+                        </div>
+
+                        <!-- NordVPN -->
+                        <div class="service-card bg-white rounded-2xl p-6 cursor-pointer shadow-lg" onclick="selectService('nordvpn', 'NordVPN Premium', 45000, '#4687ff')">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">NordVPN</h3>
+                                <p class="text-gray-600 mb-4">Premium Security</p>
+                                <div class="text-3xl font-bold text-blue-600 mb-2">Rp 45.000</div>
+                                <p class="text-sm text-gray-500">/bulan</p>
+                            </div>
+                        </div>
+
+                        <!-- YouTube Premium -->
+                        <div class="service-card bg-white rounded-2xl p-6 cursor-pointer shadow-lg" onclick="selectService('youtube', 'YouTube Premium', 35000, '#ff0000')">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-red-500 rounded-2xl flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4">
+                                    <i class="fab fa-youtube"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">YouTube</h3>
+                                <p class="text-gray-600 mb-4">Premium Ad-Free</p>
+                                <div class="text-3xl font-bold text-red-500 mb-2">Rp 35.000</div>
+                                <p class="text-sm text-gray-500">/bulan</p>
+                            </div>
+                        </div>
+
+                        <!-- Canva Pro -->
+                        <div class="service-card bg-white rounded-2xl p-6 cursor-pointer shadow-lg" onclick="selectService('canva', 'Canva Pro', 30000, '#00c4cc')">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-cyan-500 rounded-2xl flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4">
+                                    <i class="fas fa-palette"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Canva</h3>
+                                <p class="text-gray-600 mb-4">Pro Designer</p>
+                                <div class="text-3xl font-bold text-cyan-500 mb-2">Rp 30.000</div>
+                                <p class="text-sm text-gray-500">/bulan</p>
+                            </div>
+                        </div>
+
+                        <!-- GitHub Pro -->
+                        <div class="service-card bg-white rounded-2xl p-6 cursor-pointer shadow-lg" onclick="selectService('github', 'GitHub Pro', 50000, '#24292e')">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-gray-800 rounded-2xl flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4">
+                                    <i class="fab fa-github"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">GitHub</h3>
+                                <p class="text-gray-600 mb-4">Pro Developer</p>
+                                <div class="text-3xl font-bold text-gray-800 mb-2">Rp 50.000</div>
+                                <p class="text-sm text-gray-500">/bulan</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="selectedService" class="mt-8 p-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl hidden">
+                        <div class="flex items-center justify-center">
+                            <i class="fas fa-check-circle text-green-500 text-2xl mr-3"></i>
+                            <div>
+                                <p class="text-sm text-gray-600">Layanan dipilih:</p>
+                                <p id="selectedServiceText" class="text-xl font-bold text-gray-800"></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between mt-8">
+                        <button type="button" onclick="prevStep()" class="bg-gray-500 hover:bg-gray-600 text-white font-semibold py-4 px-8 rounded-xl text-lg transition-all">
+                            <i class="fas fa-arrow-left mr-2"></i>Kembali
+                        </button>
+                        <button type="button" onclick="nextStep()" class="btn-primary text-white font-semibold py-4 px-8 rounded-xl text-lg">
+                            Lanjutkan <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Duration & Payment -->
+                <div id="step3" class="step-content hidden">
+                    <div class="text-center mb-8">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-2">Durasi & Pembayaran</h2>
+                        <p class="text-gray-600">Pilih durasi berlangganan dan selesaikan pembayaran</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="duration" value="1" class="sr-only" onchange="updateTotal()">
+                            <div class="duration-option bg-white border-2 border-gray-200 rounded-2xl p-6 text-center">
+                                <div class="text-2xl font-bold text-gray-800 mb-2">1 Bulan</div>
+                                <div class="text-gray-600 mb-4">Harga Normal</div>
+                                <div class="text-lg font-semibold text-blue-600">Fleksibel</div>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="duration" value="3" class="sr-only" onchange="updateTotal()">
+                            <div class="duration-option bg-white border-2 border-gray-200 rounded-2xl p-6 text-center relative">
+                                <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">HEMAT 5%</div>
+                                <div class="text-2xl font-bold text-gray-800 mb-2">3 Bulan</div>
+                                <div class="text-green-600 mb-4">Diskon 5%</div>
+                                <div class="text-lg font-semibold text-green-600">Populer</div>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="duration" value="6" class="sr-only" onchange="updateTotal()">
+                            <div class="duration-option bg-white border-2 border-gray-200 rounded-2xl p-6 text-center relative">
+                                <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-semibold">HEMAT 10%</div>
+                                <div class="text-2xl font-bold text-gray-800 mb-2">6 Bulan</div>
+                                <div class="text-orange-600 mb-4">Diskon 10%</div>
+                                <div class="text-lg font-semibold text-orange-600">Terbaik</div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-gray-50 to-gray-100 rounded-2xl p-8 mb-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="text-2xl font-semibold text-gray-700">Total Pembayaran:</span>
+                            <span id="totalAmount" class="text-4xl font-bold text-blue-600">Rp 0</span>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-sm font-semibold text-gray-700 mb-3">
+                                <i class="fas fa-sticky-note mr-2 text-yellow-500"></i>Catatan Tambahan
+                            </label>
+                            <textarea id="notes" rows="4" class="w-full px-4 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-500 focus:ring-opacity-20 focus:border-blue-500 transition-all resize-none" placeholder="Tambahkan catatan khusus atau permintaan spesial..."></textarea>
+                        </div>
+
+                        <div class="flex justify-between items-center">
+                            <button type="button" onclick="prevStep()" class="bg-gray-500 hover:bg-gray-600 text-white font-semibold py-4 px-8 rounded-xl text-lg transition-all">
+                                <i class="fas fa-arrow-left mr-2"></i>Kembali
+                            </button>
+                            
+                            <button type="submit" class="btn-primary text-white font-semibold py-4 px-12 rounded-xl text-xl">
+                                <i class="fas fa-credit-card mr-2"></i>Daftar Sekarang
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+
+
+        <!-- Google Sheets Integration -->
+        <div class="glass-effect rounded-3xl p-8 mb-8 slide-in" style="animation-delay: 0.6s;">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-2xl font-bold text-white">
+                    <i class="fas fa-table mr-2"></i>Google Sheets Integration
+                </h3>
+                <button onclick="toggleInstructions()" class="text-white hover:text-yellow-300 transition-colors">
+                    <i id="toggleIcon" class="fas fa-chevron-down text-xl"></i>
+                </button>
+            </div>
+            
+            <div id="instructionsContent" class="hidden">
+                <div class="bg-white bg-opacity-10 rounded-2xl p-6 mb-4">
+                    <h4 class="text-lg font-semibold text-white mb-3">
+                        <i class="fas fa-step-forward mr-2"></i>Langkah Setup:
+                    </h4>
+                    <ol class="text-white text-opacity-90 space-y-2 list-decimal list-inside">
+                        <li>Buka <a href="https://script.google.com" target="_blank" class="text-yellow-300 hover:underline">script.google.com</a></li>
+                        <li>Klik "New Project" dan beri nama "Premium Registration"</li>
+                        <li>Hapus kode default dan copy-paste kode Google Apps Script</li>
+                        <li>Klik "Deploy" → "New Deployment" → pilih "Web app"</li>
+                        <li>Set "Execute as: Me" dan "Access: Anyone"</li>
+                        <li>Copy URL deployment dan ganti GOOGLE_SCRIPT_URL di kode</li>
+                        <li>Klik "Test Connection" untuk memastikan setup berhasil</li>
+                    </ol>
+                </div>
+                
+                <div class="bg-yellow-500 bg-opacity-20 border border-yellow-400 rounded-xl p-4 mb-4">
+                    <div class="flex items-center">
+                        <i class="fas fa-lightbulb text-yellow-300 text-xl mr-3"></i>
+                        <div>
+                            <p class="text-white font-semibold">Tips:</p>
+                            <p class="text-white text-opacity-90 text-sm">Setelah setup, semua data pendaftaran akan otomatis tersimpan di Google Sheets dengan format yang rapi!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex space-x-4">
+                    <button onclick="testConnection()" class="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-3 px-6 rounded-xl transition-all">
+                        <i class="fas fa-plug mr-2"></i>Test Connection
+                    </button>
+                    <button onclick="openGoogleScript()" class="bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-6 rounded-xl transition-all">
+                        <i class="fas fa-external-link-alt mr-2"></i>Open Google Script
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Message -->
+        <div id="successMessage" class="hidden glass-effect rounded-3xl p-12 text-center">
+            <div class="floating-animation inline-block mb-8">
+                <div class="w-24 h-24 bg-green-500 rounded-full flex items-center justify-center text-white text-4xl">
+                    <i class="fas fa-check"></i>
+                </div>
+            </div>
+            <h3 class="text-4xl font-bold text-white mb-4">Pendaftaran Berhasil!</h3>
+            <p class="text-xl text-white text-opacity-90 mb-8 max-w-2xl mx-auto">Terima kasih! Data Anda telah tersimpan dengan aman. Tim kami akan segera menghubungi Anda melalui WhatsApp untuk proses selanjutnya.</p>
+            <button onclick="resetForm()" class="btn-primary text-white font-semibold py-4 px-8 rounded-xl text-lg">
+                <i class="fas fa-plus mr-2"></i>Daftar Lagi
+            </button>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notification" class="fixed top-20 right-4 bg-white rounded-xl shadow-2xl p-4 hidden notification z-50">
+        <div class="flex items-center">
+            <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white text-sm mr-3">
+                <i class="fas fa-info"></i>
+            </div>
+            <div>
+                <p class="font-semibold text-gray-800">Informasi</p>
+                <p id="notificationText" class="text-sm text-gray-600"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // GOOGLE APPS SCRIPT CODE - Copy this to script.google.com
+        /*
+        function doPost(e) {
+          try {
+            const data = JSON.parse(e.postData.contents);
+            
+            // Create or get spreadsheet
+            let sheet;
+            try {
+              sheet = SpreadsheetApp.openById('YOUR_SPREADSHEET_ID'); // Replace with your sheet ID
+            } catch (error) {
+              // Create new spreadsheet if doesn't exist
+              sheet = SpreadsheetApp.create('Premium Account Registrations');
+              Logger.log('Created new spreadsheet: ' + sheet.getUrl());
+            }
+            
+            const worksheet = sheet.getActiveSheet();
+            
+            // Add headers if first row is empty
+            if (worksheet.getLastRow() === 0) {
+              worksheet.getRange(1, 1, 1, 10).setValues([[
+                'Timestamp', 'Nama Lengkap', 'Email', 'WhatsApp', 'Kota', 
+                'Layanan', 'Harga/Bulan', 'Durasi', 'Total Bayar', 'Catatan'
+              ]]);
+              worksheet.getRange(1, 1, 1, 10).setFontWeight('bold');
+              worksheet.getRange(1, 1, 1, 10).setBackground('#4285f4');
+              worksheet.getRange(1, 1, 1, 10).setFontColor('#ffffff');
+            }
+            
+            // Add data
+            worksheet.appendRow([
+              data.timestamp,
+              data.fullName,
+              data.email,
+              data.whatsapp,
+              data.city,
+              data.service,
+              'Rp ' + data.servicePrice.toLocaleString('id-ID'),
+              data.duration,
+              data.totalAmount,
+              data.notes
+            ]);
+            
+            // Auto-resize columns
+            worksheet.autoResizeColumns(1, 10);
+            
+            return ContentService
+              .createTextOutput(JSON.stringify({success: true, message: 'Data berhasil disimpan'}))
+              .setMimeType(ContentService.MimeType.JSON);
+              
+          } catch (error) {
+            Logger.log('Error: ' + error.toString());
+            return ContentService
+              .createTextOutput(JSON.stringify({success: false, message: error.toString()}))
+              .setMimeType(ContentService.MimeType.JSON);
+          }
+        }
+        
+        function doGet() {
+          return ContentService
+            .createTextOutput(JSON.stringify({success: true, message: 'Connection successful'}))
+            .setMimeType(ContentService.MimeType.JSON);
+        }
+        */
+        
+        // REPLACE THIS URL WITH YOUR GOOGLE APPS SCRIPT WEB APP URL
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbykPvpRsipVzmb6f66_Dg0gSqoKdrkv47AUQjZjT35kxgTuzN-PUt29bA0nBJn2ccdzPg/exec';
+        
+        let currentStep = 1;
+        let selectedServiceData = null;
+        let basePrice = 0;
+
+        function updateProgress() {
+            const progress = (currentStep / 3) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            
+            // Update step indicators
+            document.querySelectorAll('.step-indicator').forEach((indicator, index) => {
+                indicator.classList.remove('active', 'completed');
+                if (index + 1 < currentStep) {
+                    indicator.classList.add('completed');
+                } else if (index + 1 === currentStep) {
+                    indicator.classList.add('active');
+                }
+            });
+        }
+
+        function nextStep() {
+            if (currentStep === 1) {
+                // Validate personal information
+                const requiredFields = ['fullName', 'email', 'whatsapp'];
+                let isValid = true;
+                
+                requiredFields.forEach(field => {
+                    const input = document.getElementById(field);
+                    if (!input.value.trim()) {
+                        input.classList.add('border-red-500');
+                        isValid = false;
+                    } else {
+                        input.classList.remove('border-red-500');
+                    }
+                });
+                
+                if (!isValid) {
+                    showNotification('Mohon lengkapi semua field yang wajib diisi');
+                    return;
+                }
+            } else if (currentStep === 2) {
+                if (!selectedServiceData) {
+                    showNotification('Silakan pilih layanan terlebih dahulu');
+                    return;
+                }
+            }
+            
+            if (currentStep < 3) {
+                document.getElementById(`step${currentStep}`).classList.add('hidden');
+                currentStep++;
+                document.getElementById(`step${currentStep}`).classList.remove('hidden');
+                updateProgress();
+                
+                // Add slide animation
+                document.getElementById(`step${currentStep}`).style.animation = 'slideIn 0.5s ease-out';
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                document.getElementById(`step${currentStep}`).classList.add('hidden');
+                currentStep--;
+                document.getElementById(`step${currentStep}`).classList.remove('hidden');
+                updateProgress();
+                
+                // Add slide animation
+                document.getElementById(`step${currentStep}`).style.animation = 'slideIn 0.5s ease-out';
+            }
+        }
+
+        function selectService(serviceId, serviceName, price, color) {
+            // Remove previous selection
+            document.querySelectorAll('.service-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Add selection to clicked card
+            event.currentTarget.classList.add('selected');
+            
+            // Store selected service data
+            selectedServiceData = { id: serviceId, name: serviceName, price: price, color: color };
+            basePrice = price;
+            
+            // Show selected service with animation
+            const selectedDiv = document.getElementById('selectedService');
+            selectedDiv.classList.remove('hidden');
+            selectedDiv.style.animation = 'slideIn 0.5s ease-out';
+            document.getElementById('selectedServiceText').textContent = `${serviceName} - Rp ${price.toLocaleString('id-ID')}/bulan`;
+            
+            // Update total
+            updateTotal();
+            
+            showNotification(`${serviceName} berhasil dipilih!`);
+        }
+
+        function updateTotal() {
+            if (!selectedServiceData) return;
+            
+            const duration = document.querySelector('input[name="duration"]:checked');
+            if (!duration) return;
+            
+            const months = parseInt(duration.value);
+            let total = basePrice * months;
+            let discount = 0;
+            
+            // Apply discounts
+            if (months === 3) {
+                discount = 5;
+                total = total * 0.95;
+            } else if (months === 6) {
+                discount = 10;
+                total = total * 0.90;
+            }
+            
+            // Animate total change
+            const totalElement = document.getElementById('totalAmount');
+            totalElement.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                totalElement.textContent = `Rp ${Math.round(total).toLocaleString('id-ID')}`;
+                totalElement.style.transform = 'scale(1)';
+            }, 150);
+            
+            // Update duration option styling
+            document.querySelectorAll('.duration-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            duration.parentElement.querySelector('.duration-option').classList.add('selected');
+            
+            if (discount > 0) {
+                showNotification(`Selamat! Anda mendapat diskon ${discount}%`);
+            }
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            const icon = notification.querySelector('i');
+            const iconContainer = notification.querySelector('.w-8');
+            
+            // Update icon and color based on type
+            if (type === 'success') {
+                icon.className = 'fas fa-check';
+                iconContainer.className = 'w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white text-sm mr-3';
+            } else if (type === 'error') {
+                icon.className = 'fas fa-exclamation-triangle';
+                iconContainer.className = 'w-8 h-8 bg-red-500 rounded-full flex items-center justify-center text-white text-sm mr-3';
+            } else if (type === 'warning') {
+                icon.className = 'fas fa-exclamation';
+                iconContainer.className = 'w-8 h-8 bg-yellow-500 rounded-full flex items-center justify-center text-white text-sm mr-3';
+            } else {
+                icon.className = 'fas fa-info';
+                iconContainer.className = 'w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white text-sm mr-3';
+            }
+            
+            notificationText.textContent = message;
+            notification.classList.remove('hidden');
+            
+            setTimeout(() => {
+                notification.classList.add('hidden');
+            }, 4000);
+        }
+
+
+
+
+
+        async function testConnection() {
+            const testBtn = event.target;
+            const originalText = testBtn.innerHTML;
+            
+            testBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Testing...';
+            testBtn.disabled = true;
+            
+            try {
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'GET',
+                    mode: 'cors'
+                });
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    if (result.success) {
+                        showNotification('✅ Koneksi ke Google Sheets berhasil!', 'success');
+                    } else {
+                        showNotification('❌ Koneksi gagal: ' + result.message, 'error');
+                    }
+                } else {
+                    showNotification('❌ Koneksi gagal. Periksa URL Google Script.', 'error');
+                }
+            } catch (error) {
+                if (GOOGLE_SCRIPT_URL.includes('YOUR_DEPLOYMENT_ID')) {
+                    showNotification('⚠️ Silakan setup Google Script terlebih dahulu', 'warning');
+                } else {
+                    showNotification('❌ Error: ' + error.message, 'error');
+                }
+            }
+            
+            testBtn.innerHTML = originalText;
+            testBtn.disabled = false;
+        }
+
+        async function sendToGoogleSheets(formData) {
+            try {
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const result = await response.json();
+                return result;
+                
+            } catch (error) {
+                console.error('Error sending to Google Sheets:', error);
+                throw error;
+            }
+        }
+
+        function openGoogleScript() {
+            window.open('https://script.google.com', '_blank');
+        }
+
+        function toggleInstructions() {
+            const content = document.getElementById('instructionsContent');
+            const icon = document.getElementById('toggleIcon');
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                content.style.animation = 'slideIn 0.3s ease-out';
+                icon.className = 'fas fa-chevron-up text-xl';
+            } else {
+                content.classList.add('hidden');
+                icon.className = 'fas fa-chevron-down text-xl';
+            }
+        }
+
+        function resetForm() {
+            currentStep = 1;
+            selectedServiceData = null;
+            basePrice = 0;
+            
+            document.getElementById('registrationForm').reset();
+            document.querySelectorAll('.step-content').forEach(step => step.classList.add('hidden'));
+            document.getElementById('step1').classList.remove('hidden');
+            document.getElementById('successMessage').classList.add('hidden');
+            document.querySelector('.container').style.display = 'block';
+            
+            updateProgress();
+        }
+
+
+
+        document.getElementById('registrationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            if (!selectedServiceData) {
+                showNotification('Silakan pilih layanan terlebih dahulu!', 'warning');
+                return;
+            }
+            
+            const duration = document.querySelector('input[name="duration"]:checked');
+            if (!duration) {
+                showNotification('Silakan pilih durasi berlangganan!', 'warning');
+                return;
+            }
+            
+            // Show loading animation
+            const submitBtn = document.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Memproses...';
+            submitBtn.disabled = true;
+            
+            // Collect form data
+            const formData = {
+                timestamp: new Date().toLocaleString('id-ID'),
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                whatsapp: document.getElementById('whatsapp').value,
+                city: document.getElementById('city').value,
+                service: selectedServiceData.name,
+                servicePrice: selectedServiceData.price,
+                duration: duration.value + ' bulan',
+                totalAmount: document.getElementById('totalAmount').textContent,
+                notes: document.getElementById('notes').value
+            };
+            
+            try {
+                // Check if Google Script URL is configured
+                if (GOOGLE_SCRIPT_URL.includes('YOUR_DEPLOYMENT_ID')) {
+                    throw new Error('Google Script belum dikonfigurasi. Silakan setup terlebih dahulu.');
+                }
+                
+                // Send to Google Sheets
+                const result = await sendToGoogleSheets(formData);
+                
+                if (result.success) {
+                    showNotification('✅ Data berhasil disimpan ke Google Sheets!', 'success');
+                    
+                    // Show success message after short delay
+                    setTimeout(() => {
+                        document.querySelector('.container').style.display = 'none';
+                        document.getElementById('successMessage').classList.remove('hidden');
+                    }, 1000);
+                } else {
+                    throw new Error(result.message || 'Gagal menyimpan data');
+                }
+                
+            } catch (error) {
+                console.error('Error:', error);
+                showNotification('❌ Error: ' + error.message, 'error');
+                
+                // Reset button on error
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Initialize
+        updateProgress();
+        
+        // Add floating animation to service cards
+        document.querySelectorAll('.service-card').forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+            card.classList.add('slide-in');
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97f4cd7a3121933e',t:'MTc1NzkwNDQ4MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
